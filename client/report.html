@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Report | PharmaGuard AI</title>
+    <style>
+        /* Print-specific styles for a clean white paper look */
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            background: white;
+            color: black;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            border-bottom: 2px solid #000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .report-title {
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .field {
+            margin-bottom: 15px;
+        }
+
+        .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .value {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .risk-high {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        .risk-mod {
+            color: #f57c00;
+            font-weight: bold;
+        }
+
+        .risk-low {
+            color: #388e3c;
+            font-weight: bold;
+        }
+
+        .explanation-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #0f172a;
+            border-radius: 4px;
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 10px;
+            color: #999;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="logo">PharmaGuard AI</div>
+        <div class="report-title">Pharmacogenomic Clinical Report</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Patient Information</div>
+        <div class="grid">
+            <div class="field">
+                <div class="label">Patient ID</div>
+                <div class="value" id="rpt-patient-id">PT-83921</div>
+            </div>
+            <div class="field">
+                <div class="label">Date of Analysis</div>
+                <div class="value" id="rpt-date">October 24, 2026</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Analysis Results</div>
+        <div class="grid">
+            <div class="field">
+                <div class="label">Target Drug</div>
+                <div class="value" id="rpt-drug">WARFARIN</div>
+            </div>
+            <div class="field">
+                <div class="label">Gene</div>
+                <div class="value" id="rpt-gene">CYP2C9</div>
+            </div>
+            <div class="field">
+                <div class="label">Phenotype</div>
+                <div class="value" id="rpt-phenotype">Poor Metabolizer</div>
+            </div>
+            <div class="field">
+                <div class="label">Risk Assessment</div>
+                <div class="value risk-high" id="rpt-severity">HIGH RISK - SEVERITY LEVEL 85/100</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Clinical Interpretation</div>
+        <div class="explanation-box">
+            <p><strong>AI-Generated Explanation:</strong></p>
+            <p id="rpt-explanation">Patient carries CYP2C9 variants indicating significantly reduced metabolism...
+                (Loading)</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Recommendation</div>
+        <div class="grid">
+            <div class="field">
+                <div class="label">Suggested Alternative</div>
+                <div class="value" id="rpt-alternative">Apixaban / Rivaroxaban</div>
+            </div>
+            <div class="field">
+                <div class="label">Confidence Score</div>
+                <div class="value" id="rpt-confidence">98.2%</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Disclaimer: This report is generated by an AI assistant for demonstration purposes only. It is not a
+            substitute for professional medical advice, diagnosis, or treatment.</p>
+        <p>PharmaGuard AI © 2026</p>
+    </div>
+
+    <button class="no-print" onclick="window.print()"
+        style="margin-top: 20px; padding: 10px 20px; cursor: pointer; background: #0f172a; color: white; border: none; border-radius: 4px;">Print
+        / Save as PDF</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = JSON.parse(localStorage.getItem('pharmaGuardReport'));
+            if (data) {
+                // Helper to safely set text
+                const setText = (id, text) => {
+                    const el = document.getElementById(id);
+                    if (el && text) el.textContent = text;
+                };
+
+                setText('rpt-patient-id', data.patientId);
+                setText('rpt-date', data.date);
+                setText('rpt-drug', data.drug);
+                setText('rpt-gene', data.gene);
+                setText('rpt-phenotype', data.phenotype);
+                setText('rpt-severity', data.severity); // Just the text + " Risk" usually
+
+                // For severity, we might want to keep the "High Risk - ..." format or just use what we have.
+                // The badge in main.js has "High Risk".
+                // Let's formatting it nicely:
+                const sevEl = document.getElementById('rpt-severity');
+                if (sevEl) {
+                    sevEl.textContent = data.severity.toUpperCase() + ' RISK - SCORE ' + (data.riskScore || 'N/A');
+
+                    // Reset classes
+                    sevEl.className = 'value';
+                    if (data.severity.includes('High')) sevEl.classList.add('risk-high');
+                    else if (data.severity.includes('Moderate')) sevEl.classList.add('risk-mod');
+                    else sevEl.classList.add('risk-low');
+                }
+
+                setText('rpt-explanation', data.explanation);
+                setText('rpt-alternative', data.alternative);
+                setText('rpt-confidence', data.confidence);
+            }
+        });
+    </script>
+</body>
+
+</html>

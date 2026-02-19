@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaGuard AI | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+            PharmaGuard AI
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="analyze.html">Analyze</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="about.html">About</a>
+        </div>
+        <a href="analyze.html" class="btn-primary">New Analysis</a>
+    </nav>
+
+    <div class="container">
+        <h2 class="hero-title" style="font-size: 2.5rem; margin-bottom: 2rem;">Population Analytics</h2>
+
+        <div class="dashboard-grid">
+            <div class="glass-card">
+                <p class="text-muted">Total Analyses</p>
+                <div class="kpi-value text-accent">1,248</div>
+                <p class="text-success" style="font-size: 0.9rem;">+12% this week</p>
+            </div>
+            <div class="glass-card">
+                <p class="text-muted">High Risk Alert Rate</p>
+                <div class="kpi-value text-danger">18.4%</div>
+                <p class="text-muted" style="font-size: 0.9rem;">Consistent with global avg</p>
+            </div>
+            <div class="glass-card">
+                <p class="text-muted">Actionable Gene Variants</p>
+                <div class="kpi-value">42</div>
+                <p class="text-muted" style="font-size: 0.9rem;">Across 6 core genes</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1.5rem;">Risk Distribution</h3>
+                <canvas id="riskPieChart"></canvas>
+            </div>
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1.5rem;">Weekly Analysis Trend</h3>
+                <canvas id="trendLineChart"></canvas>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h3 style="margin-bottom: 1.5rem;">Top Flagged Drugs (High Risk)</h3>
+            <canvas id="drugsBarChart" style="max-height: 400px;"></canvas>
+        </div>
+    </div>
+
+    <script src="js/charts.js"></script>
+</body>
+
+</html>

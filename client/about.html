@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaGuard AI | About</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+            PharmaGuard AI
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="analyze.html">Analyze</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html" class="active">About</a>
+        </div>
+        <a href="analyze.html" class="btn-primary">New Analysis</a>
+    </nav>
+
+    <div class="container">
+        <div class="glass-card" style="max-width: 900px; margin: 0 auto;">
+            <h1 class="hero-title" style="font-size: 3rem;">About the Platform</h1>
+
+            <div style="margin-bottom: 3rem;">
+                <h2 class="text-accent" style="margin-bottom: 1rem;">What is Pharmacogenomics?</h2>
+                <p style="line-height: 1.7; color: var(--text-muted);">
+                    Pharmacogenomics is the study of how genes affect a person's response to drugs. This field combines
+                    pharmacology (the science of drugs) and genomics (the study of genes and their functions) to develop
+                    effective, safe medications and doses that will be tailored to a person's genetic makeup.
+                </p>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h2 class="text-accent" style="margin-bottom: 1rem;">How it Works</h2>
+                <div class="dashboard-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="glass-panel" style="padding: 1.5rem;">
+                        <span style="font-size: 2rem; color: var(--accent); font-weight: 700;">01</span>
+                        <h4 style="margin: 1rem 0;">Upload VCF</h4>
+                        <p class="text-muted" style="font-size: 0.9rem;">Upload your genetic data (VCF format) securely
+                            to our encrypted server.</p>
+                    </div>
+                    <div class="glass-panel" style="padding: 1.5rem;">
+                        <span style="font-size: 2rem; color: var(--accent); font-weight: 700;">02</span>
+                        <h4 style="margin: 1rem 0;">AI Analysis</h4>
+                        <p class="text-muted" style="font-size: 0.9rem;">Our engine maps variants to CPIC guidelines and
+                            runs AI clinical interpretation.</p>
+                    </div>
+                    <div class="glass-panel" style="padding: 1.5rem;">
+                        <span style="font-size: 2rem; color: var(--accent); font-weight: 700;">03</span>
+                        <h4 style="margin: 1rem 0;">Get Results</h4>
+                        <p class="text-muted" style="font-size: 0.9rem;">Receive a detailed risk report with alternative
+                            drug suggestions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 3rem;">
+                <h2 class="text-accent" style="margin-bottom: 1rem;">Supported Genes</h2>
+                <ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; list-style: none;">
+                    <li class="glass-panel" style="padding: 1rem;"><strong>CYP2D6</strong> - Metabolizes codeine,
+                        antidepressants</li>
+                    <li class="glass-panel" style="padding: 1rem;"><strong>CYP2C19</strong> - Metabolizes clopidogrel,
+                        PPIs</li>
+                    <li class="glass-panel" style="padding: 1rem;"><strong>CYP2C9</strong> - Metabolizes warfarin,
+                        NSAIDs</li>
+                    <li class="glass-panel" style="padding: 1rem;"><strong>SLCO1B1</strong> - Transports statins</li>
+                    <li class="glass-panel" style="padding: 1rem;"><strong>TPMT</strong> - Metabolizes thiopurines</li>
+                    <li class="glass-panel" style="padding: 1rem;"><strong>DPYD</strong> - Metabolizes fluoropyrimidines
+                    </li>
+                </ul>
+            </div>
+
+            <div
+                style="text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--glass-border);">
+                <p class="text-muted" style="font-size: 0.9rem;">
+                    Disclaimer: This tool is for educational and hackathon demonstration purposes only. Always consult a
+                    physician before making medical decisions.
+                </p>
+                <p class="text-muted" style="font-size: 0.8rem; margin-top: 0.5rem;">PharmaGuard AI v1.0.0</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

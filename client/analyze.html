@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaGuard AI | Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+            PharmaGuard AI
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="analyze.html" class="active">Analyze</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="about.html">About</a>
+        </div>
+        <a href="analyze.html" class="btn-primary">New Analysis</a>
+    </nav>
+
+    <div class="container">
+        <div class="glass-card" style="max-width: 800px; margin: 0 auto;">
+            <h2 class="hero-title" style="font-size: 2.5rem; text-align: center;">New Pharmacogenomic Analysis</h2>
+
+            <form id="analyze-form">
+                <div class="upload-zone" id="drop-zone">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        style="color: var(--accent); margin-bottom: 1rem;">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="17 8 12 3 7 8" />
+                        <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                    <p style="font-size: 1.1rem; font-weight: 500;">Drag & Drop VCF File Here</p>
+                    <p class="text-muted" style="font-size: 0.9rem; margin-top: 0.5rem;">or click to browse (Max 5MB)
+                    </p>
+                    <input type="file" id="vcfFile" name="vcfFile" accept=".vcf,.txt" style="display: none;" required>
+                    <p id="file-name" class="text-accent mt-4 hidden"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="drug" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted);">Select
+                        Drug to Analyze</label>
+                    <select id="drug" name="drug" class="form-select" required>
+                        <option value="" disabled selected>Select a drug...</option>
+                        <option value="WARFARIN">Warfarin (Blood Thinner)</option>
+                        <option value="CLOPIDOGREL">Clopidogrel (Antiplatelet)</option>
+                        <option value="CODEINE">Codeine (Pain Relief)</option>
+                        <option value="SIMVASTATIN">Simvastatin (Cholesterol)</option>
+                        <option value="AZATHIOPRINE">Azathioprine (Immunosuppressant)</option>
+                        <option value="FLUOROURACIL">Fluorouracil (Chemotherapy)</option>
+                    </select>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="submit" class="btn-primary" style="width: 100%; font-size: 1.1rem;">
+                        Run Precision Analysis
+                    </button>
+                </div>
+            </form>
+
+            <div id="loader" class="loader-container">
+                <div class="spinner"></div>
+                <p>Analyzing variants against CPIC guidelines...</p>
+            </div>
+        </div>
+
+        <div id="result-panel" class="glass-card result-panel" style="max-width: 800px; margin: 2rem auto;">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="font-size: 1.5rem; color: var(--accent);">Analysis Report</h3>
+                    <p class="text-muted">ID: <span id="res-patient-id"></span></p>
+                </div>
+                <div style="text-align: right;">
+                    <span id="res-severity-badge"
+                        style="padding: 0.5rem 1rem; border-radius: 50px; font-weight: 700; background: rgba(255,255,255,0.1);"></span>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+                <div style="flex: 1;">
+                    <p class="text-muted" style="margin-bottom: 0.2rem;">Drug</p>
+                    <h4 id="res-drug" style="font-size: 1.2rem;"></h4>
+                </div>
+                <div style="flex: 1;">
+                    <p class="text-muted" style="margin-bottom: 0.2rem;">Gene</p>
+                    <h4 id="res-gene" style="font-size: 1.2rem;"></h4>
+                </div>
+                <div style="flex: 1;">
+                    <p class="text-muted" style="margin-bottom: 0.2rem;">Phenotype</p>
+                    <h4 id="res-phenotype" style="font-size: 1.2rem;"></h4>
+                </div>
+            </div>
+
+            <div class="glass-panel"
+                style="padding: 1.5rem; margin-bottom: 2rem; background: rgba(20, 241, 217, 0.05); border-color: var(--accent);">
+                <h4 style="color: var(--accent); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                    AI Clinical Explanation
+                </h4>
+                <p id="res-explanation" style="line-height: 1.6;"></p>
+            </div>
+
+            <div style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+                <div style="flex: 1;">
+                    <p class="text-muted" style="margin-bottom: 0.2rem;">Alternative Suggestion</p>
+                    <h4 id="res-alternative" style="font-size: 1.1rem; color: var(--success);"></h4>
+                </div>
+                <div style="flex: 1;">
+                    <p class="text-muted" style="margin-bottom: 0.2rem;">Confidence</p>
+                    <h4 id="res-confidence" style="font-size: 1.1rem;"></h4>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem;">
+                <button onclick="downloadReport()" class="btn-primary" style="flex: 1;">Download PDF Report</button>
+                <button onclick="window.print()" class="btn-secondary" style="flex: 1;">Print</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
